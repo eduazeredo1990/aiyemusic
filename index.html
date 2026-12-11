@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Àiyé — TRANSES</title>
+<meta name="description" data-i18n-content="meta.desc" content="Àiyé — TRANSES. Assista ao vídeo, ouça nas plataformas e acompanhe a agenda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@500&family=Inter:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: noturna, mística, caseira — um altar montado na área de trabalho.
+   IDEA: a página se comporta como uma tela de computador cheia de janelas de pré-visualização abertas.
+   PICTURE: a colagem do KV ao fundo, com o vídeo do YouTube numa janela em primeiro plano.
+   COLOUR and TYPE: preto da tela, creme do papel, rosa-coral do logo cromado como acento, magenta e verde-azulado de apoio; Alfa Slab One para o nome, IBM Plex Sans no texto, Plex Mono só nas barras de janela.
+   LAYOUT: hero cheio com a janela do vídeo; seções seguintes como janelas soltas sobre o fundo escuro. */
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f3ebd8;--mute:#b9b6ae;--chrome:#2b2b2e;--win:#1a1a1c;--line:#3a3a3d;--gold:#f2667f;--mag:#c23a8c;--teal:#2aa39c;--paper:#f3ebd8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}a:hover{color:#ff93a6}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);background:rgba(11,11,12,.45)}
+.win{background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.55)}
+.bar{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--chrome);border-bottom:1px solid var(--line);font:500 12px 'IBM Plex Mono',monospace;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;flex:none;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar span{flex:1;text-align:center;margin-right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,42px);letter-spacing:.22em;text-transform:uppercase;line-height:1.15;margin:0 0 20px;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:10px max(3vw,16px);background:rgba(16,16,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--chrome)}
+.nav .brand{display:inline-flex;align-items:center;min-height:44px;margin-right:auto}
+.nav .brand img{display:block;height:48px;width:auto}
+.nav ul{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;margin:0;padding:0}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px}
+.nav ul a:hover{color:var(--gold)}
+@media(max-width:720px){.nav ul{display:none}.nav.open nav{width:100%}.nav.open ul{display:flex;flex-direction:column;width:100%;padding-bottom:8px}}
+.menu{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:720px){.menu{display:inline-flex}}
+.nav nav{order:2}.lang{order:3}.menu{order:4}
+@media(max-width:720px){.nav.open nav{order:5}}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px}
+.lang button{min-width:44px;height:40px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 13px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+.lang button:hover{color:var(--gold)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#141414}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#topo"><img src="img/logo.png" alt="Àiyé" width="99" height="48"></a>
+  <button class="menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="links">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav aria-label="Principal" data-i18n-aria="nav.label"><ul id="links">
+    <li><a href="#video" data-i18n="nav.video">Vídeo</a></li>
+    <li><a href="#ouca" data-i18n="nav.listen">Ouça</a></li>
+    <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+    <li><a href="#agenda" data-i18n="nav.agenda">Agenda</a></li>
+    <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+    <li><a href="#epk">EPK</a></li>
+  </ul></nav>
+  <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang.label" id="lang">
+    <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:calc(100vh - 65px);display:grid;place-items:center;padding:clamp(32px,6vw,80px) max(4vw,12px)}
+.hero>.bg{position:fixed;inset:0;z-index:-2;width:100%;height:100vh;object-fit:cover;object-position:center 45%}
+.hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(11,11,12,.35),rgba(11,11,12,.72))}
+.hgrid{width:min(1320px,100%);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:clamp(18px,2.4vw,32px);align-items:center}
+@media(max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr);max-width:720px}}
+.player{width:100%}
+.signup .body{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:10px}
+.signup h2{font-size:clamp(18px,1.7vw,22px);margin:0;text-shadow:none;color:#141414}
+.signup p{margin:0;font-size:15px;line-height:1.5}
+.signup label{font-size:14px;font-weight:600;margin-top:4px}
+.signup input[type=text],.signup input[type=email]{width:100%;height:48px;padding:0 14px;border:1.5px solid #b9b09b;border-radius:8px;background:#fffaf0;color:#141414;font:16px 'IBM Plex Sans',system-ui,sans-serif}
+.signup input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:#141414}
+.signup input[aria-invalid=true]{border-color:#b3261e}
+.signup .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;line-height:1.45;color:#3a372f;cursor:pointer;margin-top:6px}
+.signup .chk input{width:20px;height:20px;margin:0;flex:none;accent-color:#141414}
+.signup .err{min-height:0;color:#b3261e;font-size:13px;font-weight:600}
+.signup .err:empty{display:none}
+.signup .btn{justify-content:center;border:0;cursor:pointer;font:600 15px 'IBM Plex Sans',system-ui,sans-serif;margin-top:6px;background:#141414;color:var(--gold)}
+.signup .btn:hover{background:#2b2b2e;color:#ff93a6}
+.signup .link{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;color:#141414;text-decoration:underline;font:600 14px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
+.signup .tag{color:#5f5b52}
+.screen{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:relative;width:clamp(64px,9vw,96px);aspect-ratio:1;border-radius:50%;border:0;background:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+.play:hover{transform:scale(1.06)}
+.play svg{width:36%;height:36%}
+.note{position:absolute;left:12px;right:12px;bottom:12px;margin:0;padding:8px 12px;background:rgba(0,0,0,.78);border-radius:6px;font-size:13px;color:var(--ink)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 20px;min-height:60px}
+.cap .t{color:var(--mute);font-size:14px;flex:1}
+.cap a{font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<main id="topo">
+<section class="hero" id="video" aria-labelledby="titulo">
+  <h1 id="titulo" class="sr-only">Àiyé — TRANSES</h1>
+  <img class="bg" src="img/kv.jpg" alt="">
+  <div class="hgrid">
+  <div class="win player">
+    <div class="bar"><i></i><i></i><i></i><span>TRANSES — vídeo.mp4</span></div>
+    <div class="screen" id="screen">
+      <img src="img/portrait.jpg" data-i18n-alt="video.alt" alt="Àiyé de macacão dourado e penteado alto adornado com correntes douradas">
+      <button class="play" id="play" type="button" aria-label="Reproduzir vídeo" data-i18n-aria="video.play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#141414"/></svg>
+      </button>
+    </div>
+    <div class="cap">
+      <img src="img/logo.png" alt="Àiyé" width="66" height="32" style="display:block;height:32px;width:auto">
+      <span class="t" id="vtitle">TRANSES</span>
+      <a id="ytlink" href="https://www.youtube.com/" target="_blank" rel="noopener" data-i18n="video.yt">Assistir no YouTube ↗</a>
+    </div>
+  </div>
+
+  <div class="win paper signup">
+    <div class="bar"><i></i><i></i><i></i><span>newsletter.txt</span></div>
+    <form class="body" id="signup" novalidate>
+      <h2 data-i18n="form.h">Receba novidades</h2>
+      <p data-i18n="form.p">Lançamentos, shows e novidades da Àiyé direto no seu e-mail.</p>
+      <label for="fname" data-i18n="form.name">Nome (opcional)</label>
+      <input id="fname" name="name" type="text" autocomplete="name">
+      <label for="femail" data-i18n="form.email">E-mail</label>
+      <input id="femail" name="email" type="email" autocomplete="email" required aria-describedby="ferr">
+      <label class="chk" for="fconsent"><input id="fconsent" name="consent" type="checkbox" required><span data-i18n="form.consent">Aceito receber e-mails da Àiyé e sei que posso cancelar quando quiser.</span></label>
+      <p class="err" id="ferr" role="alert"></p>
+      <button class="btn" type="submit" data-i18n="form.submit">Quero receber</button>
+    </form>
+    <div class="body" id="fdone" hidden>
+      <h2 data-i18n="form.ok.h">Inscrição feita!</h2>
+      <p data-i18n="form.ok.p">Você vai receber as novidades da Àiyé no seu e-mail.</p>
+      <p class="tag" data-i18n="form.demo">Demonstração: o formulário ainda não está ligado a uma ferramenta de e-mail, então nenhum dado foi enviado.</p>
+      <button class="link" type="button" id="fagain" data-i18n="form.again">Voltar ao formulário</button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<style>
+.plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
+.plat{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 20px;border:1px solid var(--line);border-radius:10px;background:var(--win);color:var(--ink);text-decoration:none;font-weight:600;transition:border-color .2s,background .2s}
+.plat:hover{border-color:var(--gold);background:#222225;color:var(--ink)}
+.plat span{color:var(--gold)}
+.embeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.embeds iframe{display:block;width:100%;height:380px;border:0;background:#111}
+.embed{height:380px}
+.mock{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none}
+.mock:hover{color:var(--ink)}.mock:hover .mo{color:#ff93a6}
+.mh{display:flex;align-items:center;gap:14px;padding:18px}
+.mh img{width:76px;height:76px;border-radius:6px;object-fit:cover;object-position:center 25%;flex:none}
+.mh div{flex:1}.mh b{display:block;font:700 26px/1.1 'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;letter-spacing:.02em}.mh small{color:var(--mute);font-size:13px}
+.mp{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
+.mock ol{list-style:none;margin:0;padding:6px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.mock li{display:flex;align-items:center;gap:14px}
+.mock .n{width:14px;color:var(--mute);font-size:13px}
+.sk{height:10px;border-radius:5px;background:#3a3a3d}.sk.d{width:34px;margin-left:auto;background:#2b2b2e}
+.mo{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--gold);font-weight:600}
+@media(max-width:860px){.embeds{grid-template-columns:minmax(0,1fr)}}
+.lede{max-width:62ch;color:var(--ink);margin:0;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+</style>
+<section class="band" id="ouca">
+  <div class="wrap">
+    <h2 data-i18n="listen.h">Ouça TRANSES</h2>
+    <p class="lede" data-i18n="listen.lede">Ouça aqui mesmo ou abra na sua plataforma.</p>
+    <div class="embeds">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Spotify</span></div>
+        <div class="embed" data-embed="spotify">
+          <a class="mock" href="https://open.spotify.com/intl-pt/artist/3VumMgwS5pfXHC7vfek7Bu" target="_blank" rel="noopener" aria-label="Ouvir Àiyé no Spotify" data-i18n-aria="mock.spotify.aria">
+            <div class="mh" style="background:linear-gradient(135deg,#1f6b4a,#16161a)">
+              <img src="img/portrait.jpg" alt="">
+              <div><b>ÀIYÉ</b><small data-i18n="mock.spotify.top">Faixas populares no Spotify</small></div>
+              <span class="mp" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#141414"/></svg></span>
+            </div>
+            <ol aria-hidden="true"><li><span class="n">1</span><span class="sk" style="width:62%"></span><span class="sk d"></span></li><li><span class="n">2</span><span class="sk" style="width:48%"></span><span class="sk d"></span></li><li><span class="n">3</span><span class="sk" style="width:70%"></span><span class="sk d"></span></li><li><span class="n">4</span><span class="sk" style="width:40%"></span><span class="sk d"></span></li><li><span class="n">5</span><span class="sk" style="width:55%"></span><span class="sk d"></span></li></ol>
+            <span class="mo" data-i18n="mock.spotify.open">Abrir no Spotify ↗</span>
+          </a>
+        </div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Deezer</span></div>
+        <div class="embed" data-embed="deezer">
+          <a class="mock" href="https://www.deezer.com/br/artist/72268232" target="_blank" rel="noopener" aria-label="Ouvir Àiyé no Deezer" data-i18n-aria="mock.deezer.aria">
+            <div class="mh" style="background:linear-gradient(135deg,#5b2a86,#16161a)">
+              <img src="img/portrait.jpg" alt="">
+              <div><b>ÀIYÉ</b><small data-i18n="mock.deezer.top">Faixas populares no Deezer</small></div>
+              <span class="mp" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#141414"/></svg></span>
+            </div>
+            <ol aria-hidden="true"><li><span class="n">1</span><span class="sk" style="width:62%"></span><span class="sk d"></span></li><li><span class="n">2</span><span class="sk" style="width:48%"></span><span class="sk d"></span></li><li><span class="n">3</span><span class="sk" style="width:70%"></span><span class="sk d"></span></li><li><span class="n">4</span><span class="sk" style="width:40%"></span><span class="sk d"></span></li><li><span class="n">5</span><span class="sk" style="width:55%"></span><span class="sk d"></span></li></ol>
+            <span class="mo" data-i18n="mock.deezer.open">Abrir no Deezer ↗</span>
+          </a>
+        </div></div>
+    </div>
+    <div class="plats" id="plats"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.stackw{position:relative;min-height:520px}
+.stackw .win{position:absolute}
+.stackw img{display:block;width:100%;height:calc(100% - 32px);object-fit:cover}
+.paper{background:var(--paper);color:#1b1a17}
+.paper .bar{background:#e4dbc6;color:#4a463d;border-color:#d6ccb5}
+.paper .body{padding:clamp(24px,3.5vw,44px)}
+.paper h2{color:#141414;text-shadow:none}
+.paper p{margin:0 0 14px;max-width:60ch}
+.tag{display:inline-block;font-size:13px;color:#6b675e;margin-top:6px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.stackw{min-height:420px}}
+</style>
+<section class="band" id="sobre">
+  <div class="wrap about">
+    <div class="stackw" aria-hidden="true">
+      <div class="win" style="left:0;top:40px;width:46%;height:82%;transform:rotate(-3deg)"><div class="bar"><i></i><i></i><i></i><span>Aiye_SP_abr24-16.jpg</span></div><img src="img/foto-neon.jpg" alt="" style="object-position:center 35%"></div>
+      <div class="win" style="right:0;top:0;width:62%;height:46%;transform:rotate(2deg)"><div class="bar"><i></i><i></i><i></i><span>Aiye_2022-68.jpg</span></div><img src="img/foto-laranja.jpg" alt="" style="object-position:center 30%"></div>
+      <div class="win" style="right:4%;bottom:0;width:60%;height:46%;transform:rotate(1deg)"><div class="bar"><i></i><i></i><i></i><span>Aiye_SP_abr24-46.jpg</span></div><img src="img/foto-vermelha.jpg" alt="" style="object-position:center 35%"></div>
+    </div>
+    <div class="win paper">
+      <div class="bar"><i></i><i></i><i></i><span>sobre.txt</span></div>
+      <div class="body">
+        <h2 data-i18n="about.h">Sobre Àiyé</h2>
+        <p data-i18n="about.p1">ÀIYÉ é o projeto solo da baterista, compositora e produtora musical Larissa Conforto. Atração do Primavera Sound São Paulo 2023 com a turnê de seu segundo álbum, TRANSES (Balaclava Records), ÀIYÉ já circulou pela Europa, Estados Unidos e América Latina, ganhando destaque em festivais e palcos importantes de todas as regiões do país.</p>
+        <p data-i18n="about.p2">Com duas nomeações de "Disco do Ano" pela APCA e premiada como "Melhor Instrumentista" no RIFF, atualmente também integra a banda de Paulinho Moska e produz artistas em todo o Brasil.</p>
+        <p data-i18n="about.p3">Lançado em 2023, TRANSES foi nomeado entre os 50 discos do ano pela APCA: um álbum pra dançar, chorar e rezar. Em 13 faixas, ÀIYÉ desenvolve uma perspectiva das encruzilhadas em sentido amplo: além de ponto de encontro, ela é ponto de partida.</p>
+        <span class="tag" data-i18n="about.tag">Santos, synths, beats y tambores. · Fotos: Hannah Carvalho</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.agenda{max-width:820px}
+.skmock{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.skmock:hover{color:var(--ink)}.skmock:hover .mo{color:#ff93a6}
+.skmock ul{list-style:none;margin:0;padding:8px 22px}
+.skmock li{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skmock li:last-child{border-bottom:0}
+.dt{display:flex;flex-direction:column;align-items:center;gap:5px;width:48px;flex:none}
+.dt b{width:28px;height:9px;border-radius:4px;background:var(--gold);opacity:.8}.dt i{width:36px;height:16px;border-radius:4px;background:#3a3a3d}
+.tk{width:88px;height:32px;margin-left:auto;border-radius:6px;border:1px solid var(--line);flex:none}
+.sk-embed .songkick-widget{display:block;padding:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--gold);color:#141414;font-weight:600;text-decoration:none}
+.btn:hover{background:#ff93a6;color:#141414}
+</style>
+<section class="band" id="agenda">
+  <div class="wrap agenda">
+    <h2 data-i18n="agenda.h">Agenda</h2>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>Songkick</span></div>
+      <div class="sk-embed" id="songkick">
+        <a class="skmock" href="https://www.songkick.com/artists/10092957-aiye" target="_blank" rel="noopener" aria-label="Ver a agenda de Àiyé no Songkick" data-i18n-aria="agenda.aria">
+          <ul aria-hidden="true">
+            <li><span class="dt"><b></b><i></i></span><span class="sk" style="width:58%"></span><span class="tk"></span></li>
+            <li><span class="dt"><b></b><i></i></span><span class="sk" style="width:44%"></span><span class="tk"></span></li>
+            <li><span class="dt"><b></b><i></i></span><span class="sk" style="width:66%"></span><span class="tk"></span></li>
+          </ul>
+          <span class="mo" data-i18n="agenda.open">Ver próximas datas no Songkick ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:8px}
+.contacts .win{padding:0}
+.contacts .in{padding:22px 24px}
+.contacts h3{margin:0 0 6px;font-size:17px}
+.contacts p{margin:0;color:var(--mute);font-size:15px}
+.contacts p+p{margin-top:4px}
+.contacts a{font-weight:600;overflow-wrap:anywhere}
+</style>
+<section class="band" id="contato">
+  <div class="wrap">
+    <h2 data-i18n="contact.h">Contato</h2>
+    <div class="contacts">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>agenciamento.eml</span></div><div class="in"><h3 data-i18n="contact.booking">Agenciamento e produção</h3><p><a href="mailto:laconforto@gmail.com">laconforto@gmail.com</a></p><p><a href="tel:+5521991900748">+55 21 99190 0748</a></p></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>balaclava.eml</span></div><div class="in"><h3 data-i18n="contact.label">Autoral, distribuição e relacionamento</h3><p>Balaclava Records</p><p><a href="mailto:info@balaclavarecords.com">info@balaclavarecords.com</a></p></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>imprensa.eml</span></div><div class="in"><h3 data-i18n="contact.press">Imprensa</h3><p>BuildUp Media</p><p><a href="mailto:daniel@buildupmedia.com.br">daniel@buildupmedia.com.br</a></p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.epks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:860px){.epks{grid-template-columns:minmax(0,1fr);max-width:420px}}
+.epkc .cv{position:relative;height:240px;overflow:hidden;background:#000}
+.epkc .cv img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.epkc .lg{position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:6px;background:rgba(11,11,12,.85);font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.08em}
+.epkc .in{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.epkc h3{margin:0;font-size:19px}
+.epkc .meta{margin:0 0 8px;color:var(--mute);font-size:14px}
+.epkc .btn{justify-content:center}
+.epkc .st{margin:0;font-size:13px;color:var(--ink)}.epkc .st:empty{display:none}
+.epkc .btn[data-ready=false]{opacity:.55}
+</style>
+<section class="band" id="epk">
+  <div class="wrap">
+    <h2>EPK</h2>
+    <p class="lede" data-i18n="epk.p">Press kit da Àiyé com bio, discografia, shows, vídeos, imprensa, contatos e riders, em três idiomas.</p>
+    <div class="epks">
+      <article class="win epkc">
+        <div class="bar"><i></i><i></i><i></i><span>Aiye-EPK-PT.pdf</span></div>
+        <div class="cv"><img src="img/epk-capa-1.jpg" alt="" loading="lazy"><span class="lg">PT</span></div>
+        <div class="in">
+          <h3 lang="pt-BR">Português</h3>
+          <p class="meta">PDF · 27 MB</p>
+          <p class="st" aria-live="polite"></p>
+          <a class="btn" href="epk/Aiye-EPK-PT.pdf" download="Aiye-EPK-PT.pdf" data-i18n="epk.dl">Baixar PDF ↓</a>
+        </div>
+      </article>
+      <article class="win epkc">
+        <div class="bar"><i></i><i></i><i></i><span>Aiye-EPK-EN.pdf</span></div>
+        <div class="cv"><img src="img/epk-capa-1.jpg" alt="" loading="lazy"><span class="lg">EN</span></div>
+        <div class="in">
+          <h3 lang="en">English</h3>
+          <p class="meta pend" data-i18n="epk.pending">Versão a adicionar</p>
+          <p class="st" aria-live="polite"></p>
+          <a class="btn" href="epk/Aiye-EPK-EN.pdf" download="Aiye-EPK-EN.pdf" data-ready="false" data-i18n="epk.dl">Baixar PDF ↓</a>
+        </div>
+      </article>
+      <article class="win epkc">
+        <div class="bar"><i></i><i></i><i></i><span>Aiye-EPK-ES.pdf</span></div>
+        <div class="cv"><img src="img/epk-capa-1.jpg" alt="" loading="lazy"><span class="lg">ES</span></div>
+        <div class="in">
+          <h3 lang="es">Español</h3>
+          <p class="meta pend" data-i18n="epk.pending">Versão a adicionar</p>
+          <p class="st" aria-live="polite"></p>
+          <a class="btn" href="epk/Aiye-EPK-ES.pdf" download="Aiye-EPK-ES.pdf" data-ready="false" data-i18n="epk.dl">Baixar PDF ↓</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:rgba(11,11,12,.8);border-top:1px solid var(--chrome);padding:32px max(5vw,16px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer ul{display:flex;flex-wrap:wrap;gap:0 22px;list-style:none;margin:0;padding:0}
+footer ul a{display:inline-flex;min-height:44px;align-items:center;color:var(--ink);text-decoration:none}
+footer ul a:hover{color:var(--gold)}
+footer small{color:var(--mute);font-size:13px}
+</style>
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Àiyé" width="116" height="56" style="display:block;height:56px;width:auto">
+    <ul>
+      <li><a href="https://www.instagram.com/aiyemusic/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://music.youtube.com/@aiyemusica" target="_blank" rel="noopener">YouTube Music</a></li>
+      <li><a href="https://open.spotify.com/intl-pt/artist/3VumMgwS5pfXHC7vfek7Bu" target="_blank" rel="noopener">Spotify</a></li>
+      <li><a href="https://www.deezer.com/br/artist/72268232" target="_blank" rel="noopener">Deezer</a></li>
+    </ul>
+    <small>© 2026 Àiyé</small>
+  </div>
+</footer>
+
+<script>
+{
+  /* Cole aqui o ID do vídeo (o trecho depois de "v=" no link do YouTube). */
+  const VIDEO_ID = 'Fk_pSHaBksw';
+  const VIDEO_TITLE = 'TRANSES';
+
+  /* Players: no site publicado, mude para true para trocar as prévias pelos players reais. */
+  const USE_EMBEDS = true;
+  const EMBEDS = {
+    spotify: ['https://open.spotify.com/embed/artist/3VumMgwS5pfXHC7vfek7Bu?theme=0', 'Àiyé no Spotify'],
+    deezer: ['https://widget.deezer.com/widget/dark/artist/72268232/top_tracks', 'Àiyé no Deezer']
+  };
+  if (USE_EMBEDS) for (const el of document.querySelectorAll('[data-embed]')) {
+    const [src, title] = EMBEDS[el.dataset.embed] || [];
+    if (!src) continue;
+    const f = document.createElement('iframe');
+    f.src = src; f.title = title; f.loading = 'lazy';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    el.replaceChildren(f);
+  }
+
+  /* Agenda: no site publicado, USE_EMBEDS = true carrega o widget do Songkick no lugar da prévia. */
+  if (USE_EMBEDS) {
+    const box = document.getElementById('songkick');
+    const a = document.createElement('a');
+    a.href = 'https://www.songkick.com/artists/10092957';
+    a.className = 'songkick-widget';
+    a.dataset.theme = 'dark'; a.dataset.trackButton = 'on'; a.dataset.detectStyle = 'true'; a.dataset.background = 'transparent';
+    a.textContent = 'Àiyé — Songkick';
+    const sc = document.createElement('script');
+    sc.src = 'https://widget-app.songkick.com/injector/10092957';
+    box.replaceChildren(a, sc);
+  }
+
+  const plats = [
+    ['Spotify', 'https://open.spotify.com/intl-pt/artist/3VumMgwS5pfXHC7vfek7Bu'],
+    ['Deezer', 'https://www.deezer.com/br/artist/72268232'],
+    ['YouTube Music', 'https://music.youtube.com/@aiyemusica']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('plats').innerHTML = plats.map(([n, u]) =>
+    `<a class="plat" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} <span aria-hidden="true">↗</span></a>`).join('');
+
+
+  const yt = document.getElementById('ytlink');
+  document.getElementById('vtitle').textContent = VIDEO_TITLE;
+  if (VIDEO_ID) yt.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(VIDEO_ID);
+  document.getElementById('play').addEventListener('click', () => {
+    const screen = document.getElementById('screen');
+    if (!VIDEO_ID) {
+      if (!screen.querySelector('.note')) {
+        const n = document.createElement('p');
+        n.className = 'note';
+        n.textContent = 'Vídeo ainda não configurado: adicione o ID do YouTube em VIDEO_ID no código da página.';
+        screen.appendChild(n);
+      }
+      return;
+    }
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VIDEO_ID) + '?autoplay=1&rel=0';
+    f.title = 'Àiyé — ' + VIDEO_TITLE;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    screen.replaceChildren(f);
+  });
+
+  const nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  mb.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    mb.setAttribute('aria-expanded', open);
+    mb.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
+  });
+  document.getElementById('links').addEventListener('click', e => {
+    if (e.target.closest('a')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-label', t('menu.open')); }
+  });
+
+  /* Idiomas: português (texto da página), inglês e espanhol. */
+  const I18N = {
+    en: {
+      'meta.desc': 'Àiyé — TRANSES. Watch the video, listen on your platform and follow the tour dates.',
+      'nav.label': 'Main', 'nav.video': 'Video', 'nav.listen': 'Listen', 'nav.about': 'About', 'nav.agenda': 'Tour dates', 'nav.contact': 'Contact',
+      'lang.label': 'Language', 'menu.open': 'Open menu', 'menu.close': 'Close menu',
+      'video.alt': 'Àiyé in a golden bodysuit with a tall hairstyle adorned with golden chains',
+      'video.play': 'Play video', 'video.yt': 'Watch on YouTube ↗',
+      'listen.h': 'Listen to TRANSES', 'listen.lede': 'Listen right here or open it on your platform.',
+      'mock.spotify.aria': 'Listen to Àiyé on Spotify', 'mock.spotify.top': 'Popular tracks on Spotify', 'mock.spotify.open': 'Open in Spotify ↗',
+      'mock.deezer.aria': 'Listen to Àiyé on Deezer', 'mock.deezer.top': 'Popular tracks on Deezer', 'mock.deezer.open': 'Open in Deezer ↗',
+      'about.h': 'About Àiyé',
+      'about.p1': 'ÀIYÉ is the solo project of drummer, songwriter and music producer Larissa Conforto. Featured at Primavera Sound São Paulo 2023 with the tour for her second album, TRANSES (Balaclava Records), ÀIYÉ has toured Europe, the United States and Latin America, standing out at major festivals and venues in every region of Brazil.',
+      'about.p2': 'Twice nominated for "Album of the Year" by the APCA (São Paulo Art Critics Association) and awarded "Best Instrumentalist" at RIFF, she currently also plays in Paulinho Moska\'s band and produces artists all over Brazil.',
+      'about.p3': 'Released in 2023, TRANSES was named among the APCA\'s 50 albums of the year: a record to dance, cry and pray to. Across 13 tracks, ÀIYÉ explores the crossroads in the broadest sense: not only a meeting point, but also a point of departure.',
+      'about.tag': 'Santos, synths, beats y tambores. · Photos: Hannah Carvalho',
+      'agenda.h': 'Tour dates', 'agenda.aria': 'See Àiyé\'s tour dates on Songkick', 'agenda.open': 'See upcoming dates on Songkick ↗',
+      'form.h': 'Get updates', 'form.p': 'Releases, shows and news from Àiyé straight to your inbox.', 'form.name': 'Name (optional)', 'form.email': 'Email',
+      'form.consent': 'I agree to receive emails from Àiyé and know I can unsubscribe at any time.', 'form.submit': 'Sign me up',
+      'form.err.email': 'Enter a valid email address.', 'form.err.consent': 'Tick the consent box to continue.',
+      'form.ok.h': 'You\'re on the list!', 'form.ok.p': 'You\'ll get news from Àiyé in your inbox.',
+      'form.demo': 'Demo: this form isn\'t connected to an email tool yet, so no data was sent.', 'form.again': 'Back to the form',
+      'epk.p': 'Àiyé\'s press kit with bio, discography, shows, videos, press, contacts and riders, in three languages.', 'epk.dl': 'Download PDF ↓', 'epk.pending': 'Version coming soon', 'epk.na': 'This version hasn\'t been added yet.', 'epk.wait': 'Preparing the file…', 'epk.err': 'Couldn\'t download right now. Please try again.',
+      'contact.h': 'Contact', 'contact.booking': 'Booking and management', 'contact.label': 'Publishing, distribution and label relations', 'contact.press': 'Press'
+    },
+    es: {
+      'meta.desc': 'Àiyé — TRANSES. Mira el video, escucha en tu plataforma y sigue la agenda de shows.',
+      'nav.label': 'Principal', 'nav.video': 'Video', 'nav.listen': 'Escucha', 'nav.about': 'Sobre', 'nav.agenda': 'Agenda', 'nav.contact': 'Contacto',
+      'lang.label': 'Idioma', 'menu.open': 'Abrir menú', 'menu.close': 'Cerrar menú',
+      'video.alt': 'Àiyé con un mono dorado y un peinado alto adornado con cadenas doradas',
+      'video.play': 'Reproducir video', 'video.yt': 'Ver en YouTube ↗',
+      'listen.h': 'Escucha TRANSES', 'listen.lede': 'Escucha aquí mismo o ábrelo en tu plataforma.',
+      'mock.spotify.aria': 'Escuchar a Àiyé en Spotify', 'mock.spotify.top': 'Canciones populares en Spotify', 'mock.spotify.open': 'Abrir en Spotify ↗',
+      'mock.deezer.aria': 'Escuchar a Àiyé en Deezer', 'mock.deezer.top': 'Canciones populares en Deezer', 'mock.deezer.open': 'Abrir en Deezer ↗',
+      'about.h': 'Sobre Àiyé',
+      'about.p1': 'ÀIYÉ es el proyecto solista de la baterista, compositora y productora musical Larissa Conforto. Parte del cartel de Primavera Sound São Paulo 2023 con la gira de su segundo álbum, TRANSES (Balaclava Records), ÀIYÉ ya recorrió Europa, Estados Unidos y América Latina, destacándose en festivales y escenarios importantes de todas las regiones de Brasil.',
+      'about.p2': 'Con dos nominaciones a "Disco del Año" de la APCA (Asociación Paulista de Críticos de Arte) y premiada como "Mejor Instrumentista" en el RIFF, actualmente también integra la banda de Paulinho Moska y produce artistas en todo Brasil.',
+      'about.p3': 'Lanzado en 2023, TRANSES fue elegido entre los 50 discos del año de la APCA: un álbum para bailar, llorar y rezar. En 13 canciones, ÀIYÉ desarrolla una mirada sobre las encrucijadas en un sentido amplio: además de punto de encuentro, son punto de partida.',
+      'about.tag': 'Santos, synths, beats y tambores. · Fotos: Hannah Carvalho',
+      'agenda.h': 'Agenda', 'agenda.aria': 'Ver la agenda de Àiyé en Songkick', 'agenda.open': 'Ver próximas fechas en Songkick ↗',
+      'form.h': 'Recibe novedades', 'form.p': 'Lanzamientos, shows y novedades de Àiyé directo en tu correo.', 'form.name': 'Nombre (opcional)', 'form.email': 'Correo electrónico',
+      'form.consent': 'Acepto recibir correos de Àiyé y sé que puedo darme de baja cuando quiera.', 'form.submit': 'Quiero recibir',
+      'form.err.email': 'Escribe un correo válido.', 'form.err.consent': 'Marca la casilla de consentimiento para continuar.',
+      'form.ok.h': '¡Listo, ya estás inscrito!', 'form.ok.p': 'Recibirás las novedades de Àiyé en tu correo.',
+      'form.demo': 'Demostración: el formulario aún no está conectado a una herramienta de correo, así que no se envió ningún dato.', 'form.again': 'Volver al formulario',
+      'epk.p': 'Press kit de Àiyé con biografía, discografía, shows, videos, prensa, contactos y riders, en tres idiomas.', 'epk.dl': 'Descargar PDF ↓', 'epk.pending': 'Versión por agregar', 'epk.na': 'Esta versión todavía no se ha agregado.', 'epk.wait': 'Preparando el archivo…', 'epk.err': 'No se pudo descargar ahora. Inténtalo de nuevo.',
+      'contact.h': 'Contacto', 'contact.booking': 'Booking y producción', 'contact.label': 'Derechos, distribución y relaciones', 'contact.press': 'Prensa'
+    }
+  };
+  const PT = {'epk.na': 'Esta versão ainda não foi adicionada.', 'epk.wait': 'Preparando o arquivo…', 'epk.err': 'Não foi possível baixar agora. Tente de novo.', 'menu.open': 'Abrir menu', 'menu.close': 'Fechar menu', 'form.err.email': 'Digite um e-mail válido.', 'form.err.consent': 'Marque a caixa de consentimento para continuar.'};
+  const ATTRS = [['i18n', null], ['i18nAria', 'aria-label'], ['i18nAlt', 'alt'], ['i18nContent', 'content']];
+  for (const [k, attr] of ATTRS) for (const el of document.querySelectorAll('[data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + ']'))
+    PT[el.dataset[k]] = attr ? el.getAttribute(attr) : el.textContent;
+  let lang = 'pt';
+  const t = key => (I18N[lang] && I18N[lang][key]) || PT[key] || '';
+  const setLang = l => {
+    lang = (l === 'en' || l === 'es') ? l : 'pt';
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    for (const [k, attr] of ATTRS) for (const el of document.querySelectorAll('[data-' + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + ']')) {
+      const v = t(el.dataset[k]);
+      if (attr) el.setAttribute(attr, v); else el.textContent = v;
+    }
+    for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+    mb.setAttribute('aria-label', t(nav.classList.contains('open') ? 'menu.close' : 'menu.open'));
+    if (typeof errKey !== 'undefined' && errKey) ferr.textContent = t(errKey);
+    for (const st of document.querySelectorAll('#epk .st')) if (st.dataset.k) st.textContent = t(st.dataset.k);
+    try { localStorage.setItem('aiye-lang', lang); } catch (e) {}
+  };
+  /* Formulário de e-mail (demonstração).
+     Quando escolherem a ferramenta de e-mail marketing, troque o trecho marcado "ENVIO" pelo envio real
+     (ou pelo código de formulário que a ferramenta fornecer). Hoje nada é enviado. */
+  const form = document.getElementById('signup'), done = document.getElementById('fdone');
+  const femail = document.getElementById('femail'), fconsent = document.getElementById('fconsent'), ferr = document.getElementById('ferr');
+  let errKey = '';
+  const showErr = k => { errKey = k; ferr.textContent = k ? t(k) : ''; };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(femail.value.trim());
+    femail.setAttribute('aria-invalid', !okEmail);
+    if (!okEmail) { showErr('form.err.email'); femail.focus(); return; }
+    if (!fconsent.checked) { showErr('form.err.consent'); fconsent.focus(); return; }
+    showErr('');
+    /* ENVIO: aqui entra a chamada para a ferramenta escolhida. */
+    form.hidden = true; done.hidden = false;
+    done.querySelector('h2').setAttribute('tabindex', '-1'); done.querySelector('h2').focus();
+  });
+  femail.addEventListener('input', () => { if (errKey === 'form.err.email') { showErr(''); femail.removeAttribute('aria-invalid'); } });
+  fconsent.addEventListener('change', () => { if (errKey === 'form.err.consent') showErr(''); });
+  document.getElementById('fagain').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; femail.focus(); });
+
+  /* EPK: no site publicado o link baixa o PDF direto; dentro do Claude, usa o salvamento da plataforma. */
+  let dl = null;
+  try { if (window.claude && claude.use) claude.use('downloads').then(n => { dl = n; }, () => {}); } catch (e) {}
+  for (const a of document.querySelectorAll('#epk .btn')) a.addEventListener('click', async e => {
+    const st = a.parentElement.querySelector('.st');
+    const say = k => { st.dataset.k = k; st.textContent = k ? t(k) : ''; };
+    if (a.dataset.ready === 'false') { e.preventDefault(); say('epk.na'); return; }
+    if (!dl) return;
+    e.preventDefault();
+    say('epk.wait');
+    try {
+      const r = await fetch(a.getAttribute('href'));
+      if (!r.ok) throw new Error('fetch');
+      await dl.save({ filename: a.getAttribute('download'), data: await r.blob() });
+      say('');
+    } catch (err) { say(err && err.code === 'declined' ? '' : 'epk.err'); }
+  });
+
+  document.getElementById('lang').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) setLang(b.dataset.lang); });
+  let saved = null;
+  try { saved = localStorage.getItem('aiye-lang'); } catch (e) {}
+  setLang(saved || (navigator.language || 'pt').slice(0, 2).toLowerCase());
+}
+</script>
+</body>
+</html>
