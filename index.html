@@ -78,9 +78,9 @@ h2{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700
 .hgrid{width:min(1320px,100%);display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:clamp(18px,2.4vw,32px);align-items:center}
 @media(max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr);max-width:720px}}
 .player{width:100%}
-.signup .body{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:10px}
-.signup h2{font-size:clamp(18px,1.7vw,22px);margin:0;text-shadow:none;color:#141414}
-.signup p{margin:0;font-size:15px;line-height:1.5}
+.signup .body{padding:clamp(14px,1.6vw,22px)}
+/* O texto do formulário é branco: a janela fica escura, e o color-scheme igual ao do iframe mantém o fundo transparente. */
+.signup iframe{color-scheme:light}
 .screen{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.55}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -112,11 +112,9 @@ h2{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700
     </div>
   </div>
 
-  <div class="win paper signup">
+  <div class="win signup">
     <div class="bar"><i></i><i></i><i></i><span>newsletter.txt</span></div>
     <div class="body">
-      <h2 data-i18n="form.h">Receba novidades</h2>
-      <p data-i18n="form.p">Lançamentos, shows e novidades da Àiyé direto no seu e-mail.</p>
       <!-- Formulário do Mailmarkit: campos, textos e envio são configurados no painel da ferramenta. -->
       <div data-mailmarkit-lead-page="qm39enj" data-layout="compact" data-transparent="true"></div>
       <script src="https://mailmarkit.app/embed.js" async></script>
@@ -434,7 +432,6 @@ footer small{color:var(--mute);font-size:13px}
       'about.p3': 'Released in 2023, TRANSES was named among the APCA\'s 50 albums of the year: a record to dance, cry and pray to. Across 13 tracks, ÀIYÉ explores the crossroads in the broadest sense: not only a meeting point, but also a point of departure.',
       'about.tag': 'Santos, synths, beats y tambores. · Photos: Hannah Carvalho',
       'agenda.h': 'Tour dates', 'agenda.aria': 'See Àiyé\'s tour dates on Songkick', 'agenda.open': 'See upcoming dates on Songkick ↗',
-      'form.h': 'Get updates', 'form.p': 'Releases, shows and news from Àiyé straight to your inbox.',
       'epk.p': 'Àiyé\'s press kit with bio, discography, shows, videos, press, contacts and riders, in three languages.', 'epk.dl': 'Download PDF ↓', 'epk.pending': 'Version coming soon', 'epk.na': 'This version hasn\'t been added yet.', 'epk.wait': 'Preparing the file…', 'epk.err': 'Couldn\'t download right now. Please try again.',
       'contact.h': 'Contact', 'contact.booking': 'Booking and management', 'contact.label': 'Publishing, distribution and label relations', 'contact.press': 'Press'
     },
@@ -453,7 +450,6 @@ footer small{color:var(--mute);font-size:13px}
       'about.p3': 'Lanzado en 2023, TRANSES fue elegido entre los 50 discos del año de la APCA: un álbum para bailar, llorar y rezar. En 13 canciones, ÀIYÉ desarrolla una mirada sobre las encrucijadas en un sentido amplio: además de punto de encuentro, son punto de partida.',
       'about.tag': 'Santos, synths, beats y tambores. · Fotos: Hannah Carvalho',
       'agenda.h': 'Agenda', 'agenda.aria': 'Ver la agenda de Àiyé en Songkick', 'agenda.open': 'Ver próximas fechas en Songkick ↗',
-      'form.h': 'Recibe novedades', 'form.p': 'Lanzamientos, shows y novedades de Àiyé directo en tu correo.',
       'epk.p': 'Press kit de Àiyé con biografía, discografía, shows, videos, prensa, contactos y riders, en tres idiomas.', 'epk.dl': 'Descargar PDF ↓', 'epk.pending': 'Versión por agregar', 'epk.na': 'Esta versión todavía no se ha agregado.', 'epk.wait': 'Preparando el archivo…', 'epk.err': 'No se pudo descargar ahora. Inténtalo de nuevo.',
       'contact.h': 'Contacto', 'contact.booking': 'Booking y producción', 'contact.label': 'Derechos, distribución y relaciones', 'contact.press': 'Prensa'
     }
